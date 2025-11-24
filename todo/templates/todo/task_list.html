@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+</head>
+<body>
+    <h1>Todo List</h1>
+
+    <a href="{% url 'task_create' %}">Add Task</a> |
+    <a href="{% url 'category_create' %}">Add Category</a>
+
+    <h2>Categories</h2>
+    <ul>
+        {% for category in categories %}
+            <li>{{ category.name }}</li>
+        {% empty %}
+            <li>No categories yet</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Tasks</h2>
+    <ul>
+        {% for task in tasks %}
+            <li>
+                <strong>{{ task.title }}</strong>  
+                ({{ task.category.name }})  
+                - {{ task.status }}  
+                - Due: {{ task.due_date }}
+
+                <a href="{% url 'task_update' task.id %}">Edit</a> |
+                <a href="{% url 'task_delete' task.id %}">Delete</a>
+            </li>
+        {% empty %}
+            <li>No tasks added yet</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
